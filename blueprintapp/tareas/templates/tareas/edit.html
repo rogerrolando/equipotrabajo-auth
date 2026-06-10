@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Editar Tarea</h2>
+<form method="POST">
+    <div class="mb-3">
+        <label class="form-label">Descripción</label>
+        <textarea name="descripcion" class="form-control" required>{{ tarea.descripcion }}</textarea>
+    </div>
+    <div class="mb-3 form-check">
+        <input type="checkbox" name="completado" class="form-check-input" {% if tarea.completado %}checked{% endif %}>
+        <label class="form-check-label">Completado</label>
+    </div>
+    <button type="submit" class="btn btn-primary">Actualizar</button>
+    <a href="{{ url_for('bp_tarea.index') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

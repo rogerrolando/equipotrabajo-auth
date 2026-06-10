@@ -1,13 +1,16 @@
-{% extends 'base.html' %}
-
-{% block content%}
-<h1>Crear Miembro</h1>
-<form action="{{ url_for('bp_miembro.create') }}" method="POST">
-    <label for="">Nombre:</label>
-    <input type="text" name="nombre" placeholder="Nombre" required="required">
-    <label for="">Correo:</label>
-    <input type="email" name="email" placeholder="Correo" required="required">
-    <input type="submit" value="Enviar">
-
+{% extends "base.html" %}
+{% block content %}
+<h2>Registrar Miembro</h2>
+<form method="POST">
+    <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input type="text" name="nombre" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" name="email" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a href="{{ url_for('bp_miembro.index') }}" class="btn btn-secondary">Cancelar</a>
 </form>
-{% endblock%}
+{% endblock %}

@@ -1,11 +1,16 @@
-{% extends 'base.html' %}
-
-{% block content%}
-<h1>Crear Tarea</h1>
-<form action="{{ url_for('bp_tarea.create') }}" method="POST">
-    <label for="">Descripcion:</label>
-    <input type="text" name="descripcion" placeholder="Descripcion" required="required">
-    <input type="checkbox" name="completado"> Completado
-    <input type="submit" value="Enviar">
+{% extends "base.html" %}
+{% block content %}
+<h2>Nueva Tarea</h2>
+<form method="POST">
+    <div class="mb-3">
+        <label for="descripcion" class="form-label">Descripción</label>
+        <textarea class="form-control" id="descripcion" name="descripcion" rows="3" required></textarea>
+    </div>
+    <div class="mb-3 form-check">
+        <input type="checkbox" class="form-check-input" id="completado" name="completado">
+        <label class="form-check-label" for="completado">Marcar como completada</label>
+    </div>
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a href="{{ url_for('bp_tarea.index') }}" class="btn btn-secondary">Cancelar</a>
 </form>
-{% endblock%}
+{% endblock %}
